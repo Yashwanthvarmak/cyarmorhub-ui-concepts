@@ -1,0 +1,418 @@
+/* =========================================
+   INDUSTRY STANDARD ENTERPRISE LIGHT VARIABLES
+========================================= */
+:root {
+    --bg-base: #ffffff; /* Pure White Background */
+    --bg-surface: #f8fafc; /* Very Soft Cool Gray (for cards/sections) */
+    --bg-surface-light: #f1f5f9; /* Slightly darker soft gray */
+    
+    --text-primary: #0f172a; /* Dark Slate (near black) */
+    --text-secondary: #475569; /* Medium Slate */
+    
+    --accent-blue: #2563eb; /* Trust/Tech Blue */
+    --accent-blue-hover: #1d4ed8;
+    --accent-green: #059669; /* Slightly darker green for light background contrast */
+    
+    --border-color: #e2e8f0; /* Very light gray border */
+    
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Utilities --- */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-padding { padding: 100px 0; }
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+.terminal-text {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+}
+
+/* --- Navigation --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9); /* Translucent white */
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.accent-dot { color: var(--accent-blue); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover { color: var(--accent-blue); }
+
+/* Buttons with sharp enterprise corners (4px) */
+.btn {
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: #ffffff;
+    border: 1px solid var(--accent-blue);
+}
+
+.btn-primary:hover {
+    background: var(--accent-blue-hover);
+    border-color: var(--accent-blue-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background: var(--bg-surface);
+    border-color: var(--text-secondary);
+}
+
+/* --- Hero Section & Typing Animation --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 100px 24px 0;
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%); /* Soft gradient background */
+}
+
+/* Tech grid background - Light mode version */
+.hero-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* THE TYPING ANIMATION - Light Mode Terminal */
+.terminal-box {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+    background: #0f172a; /* Keep the terminal dark for contrast */
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    display: inline-flex;
+    margin-bottom: 24px;
+    align-items: center;
+    color: #94a3b8;
+    box-shadow: var(--shadow-soft);
+}
+
+.terminal-box .prompt {
+    color: #10b981; /* Keep the prompt bright green inside the dark terminal */
+    margin-right: 8px;
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #10b981;
+    animation: typing 3.5s steps(40, end) forwards, blink 1s step-end infinite;
+    max-width: 0;
+}
+
+@keyframes typing {
+    to { max-width: 100%; }
+}
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 16px;
+}
+
+/* --- Animations --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Products Grid --- */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; 
+    padding: 40px 32px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow-soft); /* Added soft shadow */
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-blue);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-icon {
+    font-family: 'Roboto Mono', monospace;
+    color: var(--accent-blue);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    display: inline-block;
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.tech-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.tech-list li {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.tech-list li::before {
+    content: '■'; 
+    color: var(--accent-blue);
+    margin-right: 10px;
+    font-size: 0.6rem;
+}
+
+/* --- Dark Banner (Converted to Light Callout) --- */
+.dark-banner {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.dark-banner h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.dark-banner p {
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- Compare Table --- */
+.compare-section {
+    background: var(--bg-base);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-base);
+    box-shadow: var(--shadow-soft);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.compare-table th, .compare-table td {
+    padding: 20px 24px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+.compare-table th {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.compare-table td:first-child { font-weight: 600; color: var(--text-primary); }
+.compare-table td:nth-child(2) { color: var(--text-secondary); }
+
+.highlight-col {
+    background: rgba(37, 99, 235, 0.05); 
+    color: var(--accent-blue) !important; /* Make CyArmorHub text blue */
+    border-left: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+/* --- Footer --- */
+footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    padding: 80px 0 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-col h4 {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-col p, .footer-col a {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 12px;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.footer-col a:hover { color: var(--accent-blue); }
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { text-align: center; }
+    .hero-content { align-items: center; display: flex; flex-direction: column; }
+    .hero-btns { flex-direction: column; width: 100%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+}
