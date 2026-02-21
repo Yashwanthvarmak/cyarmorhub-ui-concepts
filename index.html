@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyArmorHub | UI/UX Concepts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #020617; color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            min-height: 100vh; text-align: center;
+        }
+        .container { max-width: 900px; padding: 40px; }
+        h1 { font-size: 3rem; margin-bottom: 10px; letter-spacing: -1px; }
+        p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 50px; }
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+        }
+        .card {
+            background: #0f172a; border: 1px solid #334155;
+            padding: 40px 24px; border-radius: 12px;
+            text-decoration: none; color: white;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+        }
+        .card h2 { font-size: 1.5rem; margin-bottom: 10px; }
+        .card span { color: #94a3b8; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CyArmorHub UI Prototypes</h1>
+        <p>Select a design direction below to view the interactive live prototype.</p>
+        
+        <div class="grid">
+            <a href="./DesignOne/DesignOne.html" class="card">
+                <h2>Concept 1</h2>
+                <span>Dark Mode & Glassmorphism</span>
+            </a>
+            <a href="./DesignTwo/DesignTwo.html" class="card">
+                <h2>Concept 2</h2>
+                <span>SaaS Light Mode</span>
+            </a>
+            <a href="./DesignThree/DesignThree.html" class="card">
+                <h2>Concept 3</h2>
+                <span>AI Developer / Terminal Vibe</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
